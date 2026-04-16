@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .container {
+            width: 500px;
+            margin: 60px auto;
+            background-color: #ffffff;
+            border-radius: 6px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding-bottom: 20px;
+        }
+
+        .header {
+             background: linear-gradient(to right,#f09888,#e57373);
+            padding: 12px 15px;
+            color: white;
+            border-top-left-radius: 6px;
+            border-top-right-radius: 6px;
+            font-weight: bold;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .form-content {
+            padding: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            outline: none;
+            font-size: 14px;
+        }
+
+        textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        .checkbox {
+            margin-top: 10px;
+        }
+
+        .submit-btn {
+            margin-top: 15px;
+            padding: 8px 15px;
+             background: linear-gradient(to right,#f09888,#e57373);
+            border: none;
+            border-radius: 4px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #c96b01;
+        }
+         textarea:focus{
+            border-color:#d86f0d;
+            box-shadow:0 0 5px rgba(224,109,99,0.3);
+        }
+         input:focus{
+            border-color:#e67f0a;
+            box-shadow:0 0 5px rgba(224,109,99,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+         <div class="header">← <a href="{% url 'home' %}" style="color:white;">Back</a>
+        </div>
+
+       <div class="form-content">
+           <form method="POST">
+              {% csrf_token %}
+
+              <label>Title:</label>
+              <input type="text" name="title">
+              
+              <label>Description:</label>
+              <textarea name="description"></textarea>
+              
+              <label>Complete:</label>
+              <input type="checkbox" name="complete">
+              
+              <br><br>
+              <button type="submit" class="submit-btn">Submit</button>
+          </form>
+       </div>
+    </div>
+</body>
+</html>

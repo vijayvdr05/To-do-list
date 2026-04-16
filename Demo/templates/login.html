@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>loginpage</title>
+    <style>
+body{background:#f2f2f2;
+    font-family:Arial;
+}
+.card{
+    width:450px;
+    margin:100px auto;
+    background:white;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    border-radius:5px;
+}
+.header{
+    background:linear-gradient(to right,#f09888,#e57373);
+    color:white;
+    padding:25px;
+    font-size:28px;
+}
+.content{
+    padding:30px;
+}
+input{
+    width:100%;
+    padding:8px;
+    margin-bottom:15px;
+}
+button{
+    padding:6px 15px;
+    border:1px solid #e57373;
+    background:white;
+    color:#e57373;
+    border-radius:4px;}
+</style>
+</head>
+<body>
+    <div class="card">
+<div class="header">Login</div>
+<div class="content">
+
+<form method="POST">
+{% csrf_token %}
+<label>Username:</label>
+<input type="text" name="username">
+
+<label>Password:</label>
+<input type="password" name="password">
+
+<button type="submit">Login</button>
+</form>
+
+<p>Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+
+</div>
+</div>
+    
+</body>
+</html>

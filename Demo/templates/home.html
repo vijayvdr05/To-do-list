@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Home</title>
+<style>
+body{
+    background:#f2f2f2;
+    font-family:Arial;
+}
+
+.container{
+    width:520px;
+    margin:50px auto;
+    background:white;
+    border-radius:5px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    overflow:hidden;
+}
+
+/* Header */
+.header{
+    background:#e57373;
+    color:white;
+    padding:30px;
+    position:relative;
+}
+
+.logout{
+    position:absolute;
+    right:20px;
+    top:20px;
+    color:white;
+    text-decoration:none;
+}
+
+.header h1{
+    margin:0;
+    font-weight:normal;
+}
+
+.header p{
+    margin-top:8px;
+}
+
+/* Search Section */
+.search-section{
+    padding:20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border-bottom:1px solid #eee;
+}
+
+.search-section input{
+    flex:1;
+    padding:8px;
+    border:1px solid #ccc;
+    border-radius:4px;
+}
+
+.search-section button{
+    padding:8px 15px;
+    border:1px solid #e57373;
+    background:white;
+    color:#e57373;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.add-btn{
+    font-size:24px;
+    color:#e57373;
+    text-decoration:none;
+}
+
+/* Task List */
+.task{
+    padding:15px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid #eee;
+}
+
+.task-left{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.circle{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:#ccc;
+}
+
+.delete{
+    color:red;
+    text-decoration:none;
+    margin-right:10px;
+}
+
+.menu{
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <a href="{% url 'logout' %}" class="logout">Logout</a>
+        <h1>Hello {{ request.user.username }}</h1>
+        <p>You have {{ count }} incomplete tasks</p>
+    </div>
+
+    <!-- Search -->
+    <div class="search-section">
+        <form method="GET" style="display:flex; flex:1; gap:10px;">
+            <input type="text" name="search" placeholder="Search your task"
+                   value="{{ request.GET.search }}">
+            <button type="submit">Search</button>
+        </form>
+        <a href="{% url 'add' %}" class="add-btn">+</a>
+    </div>
+
+    <!-- Tasks -->
+    {% for task in tasks %}
+    <div class="task">
+        <div class="task-left">
+            <div class="circle"></div>
+            <span>{{ task.title }}</span>
+        </div>
+
+        <div>
+            <a href="{% url 'delete' task.id %}" class="delete">X</a>
+            <span class="menu">⋮</span>
+        </div>
+    </div>
+    {% empty %}
+    <div style="padding:20px;">No tasks found</div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
